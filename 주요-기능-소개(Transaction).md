@@ -129,28 +129,31 @@ public class UseBalance {
 </details>
 
 <details>
-<summary>AccountDto.java</summary>
+<summary>TransactionDto.java</summary>
 <pre><code>
-@Getter
 @Setter
-@NoArgsConstructor
+@Getter
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
-public class AccountDto {
-    private Long userId;
+public class TransactionDto {
     private String accountNumber;
-    private Long balance;
+    private TransactionType transactionType;
+    private TransactionResultType transactionResultType;
+    private Long amount;
+    private Long balanceSnapshot;
+    private String transactionId;
+    private LocalDateTime transactedAt;
 
-    private LocalDateTime registeredAt;
-    private LocalDateTime unRegisteredAt;
-
-    public static AccountDto fromEntity(Account account) {
-        return AccountDto.builder()
-                .userId(account.getAccountUser().getId())
-                .accountNumber(account.getAccountNumber())
-                .balance(account.getBalance())
-                .registeredAt(account.getRegisteredAt())
-                .unRegisteredAt(account.getUnRegisteredAt())
+    public static TransactionDto fromEntity(Transaction transaction) {
+        return TransactionDto.builder()
+                .accountNumber(transaction.getAccount().getAccountNumber())
+                .transactionType(transaction.getTransactionType())
+                .transactionResultType(transaction.getTransactionResultType())
+                .amount(transaction.getAmount())
+                .balanceSnapshot(transaction.getBalanceSnapshot())
+                .transactionId(transaction.getTransactionId())
+                .transactedAt(transaction.getTransactedAt())
                 .build();
     }
 }
@@ -289,31 +292,36 @@ public class CancelBalance {
 
 </details>
 <details>
-<summary>AccountDto.java</summary>
+<summary>TransactionDto.java</summary>
 <pre><code>
-@Getter
 @Setter
-@NoArgsConstructor
+@Getter
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
-public class AccountDto {
-    private Long userId;
+public class TransactionDto {
     private String accountNumber;
-    private Long balance;
+    private TransactionType transactionType;
+    private TransactionResultType transactionResultType;
+    private Long amount;
+    private Long balanceSnapshot;
+    private String transactionId;
+    private LocalDateTime transactedAt;
 
-    private LocalDateTime registeredAt;
-    private LocalDateTime unRegisteredAt;
-
-    public static AccountDto fromEntity(Account account) {
-        return AccountDto.builder()
-                .userId(account.getAccountUser().getId())
-                .accountNumber(account.getAccountNumber())
-                .balance(account.getBalance())
-                .registeredAt(account.getRegisteredAt())
-                .unRegisteredAt(account.getUnRegisteredAt())
+    public static TransactionDto fromEntity(Transaction transaction) {
+        return TransactionDto.builder()
+                .accountNumber(transaction.getAccount().getAccountNumber())
+                .transactionType(transaction.getTransactionType())
+                .transactionResultType(transaction.getTransactionResultType())
+                .amount(transaction.getAmount())
+                .balanceSnapshot(transaction.getBalanceSnapshot())
+                .transactionId(transaction.getTransactionId())
+                .transactedAt(transaction.getTransactedAt())
                 .build();
     }
 }
+</pre></code>
+</details>
 </pre></code>
 </details>
 
@@ -347,28 +355,31 @@ public class AccountDto {
 </code></pre>
 </details>
 <details>
-<summary>AccountDto.java</summary>
+<summary>TransactionDto.java</summary>
 <pre><code>
-@Getter
 @Setter
-@NoArgsConstructor
+@Getter
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
-public class AccountDto {
-    private Long userId;
+public class TransactionDto {
     private String accountNumber;
-    private Long balance;
+    private TransactionType transactionType;
+    private TransactionResultType transactionResultType;
+    private Long amount;
+    private Long balanceSnapshot;
+    private String transactionId;
+    private LocalDateTime transactedAt;
 
-    private LocalDateTime registeredAt;
-    private LocalDateTime unRegisteredAt;
-
-    public static AccountDto fromEntity(Account account) {
-        return AccountDto.builder()
-                .userId(account.getAccountUser().getId())
-                .accountNumber(account.getAccountNumber())
-                .balance(account.getBalance())
-                .registeredAt(account.getRegisteredAt())
-                .unRegisteredAt(account.getUnRegisteredAt())
+    public static TransactionDto fromEntity(Transaction transaction) {
+        return TransactionDto.builder()
+                .accountNumber(transaction.getAccount().getAccountNumber())
+                .transactionType(transaction.getTransactionType())
+                .transactionResultType(transaction.getTransactionResultType())
+                .amount(transaction.getAmount())
+                .balanceSnapshot(transaction.getBalanceSnapshot())
+                .transactionId(transaction.getTransactionId())
+                .transactedAt(transaction.getTransactedAt())
                 .build();
     }
 }
