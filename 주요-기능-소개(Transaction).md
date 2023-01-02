@@ -156,6 +156,7 @@ public class AccountDto {
 }
 </pre></code>
 </details>
+
 ---
 
 ## ✔️ 잔액 취소 
@@ -315,6 +316,7 @@ public class AccountDto {
 }
 </pre></code>
 </details>
+
 ---
 
 ## ✔️ 거래 확인 
