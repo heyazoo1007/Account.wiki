@@ -128,7 +128,34 @@ public class UseBalance {
 </pre></code>
 </details>
 
+<details>
+<summary>AccountDto.java</summary>
+<pre><code>
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class AccountDto {
+    private Long userId;
+    private String accountNumber;
+    private Long balance;
 
+    private LocalDateTime registeredAt;
+    private LocalDateTime unRegisteredAt;
+
+    public static AccountDto fromEntity(Account account) {
+        return AccountDto.builder()
+                .userId(account.getAccountUser().getId())
+                .accountNumber(account.getAccountNumber())
+                .balance(account.getBalance())
+                .registeredAt(account.getRegisteredAt())
+                .unRegisteredAt(account.getUnRegisteredAt())
+                .build();
+    }
+}
+</pre></code>
+</details>
 ---
 
 ## ✔️ 잔액 취소 
@@ -260,6 +287,34 @@ public class CancelBalance {
 </pre></code>
 
 </details>
+<details>
+<summary>AccountDto.java</summary>
+<pre><code>
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class AccountDto {
+    private Long userId;
+    private String accountNumber;
+    private Long balance;
+
+    private LocalDateTime registeredAt;
+    private LocalDateTime unRegisteredAt;
+
+    public static AccountDto fromEntity(Account account) {
+        return AccountDto.builder()
+                .userId(account.getAccountUser().getId())
+                .accountNumber(account.getAccountNumber())
+                .balance(account.getBalance())
+                .registeredAt(account.getRegisteredAt())
+                .unRegisteredAt(account.getUnRegisteredAt())
+                .build();
+    }
+}
+</pre></code>
+</details>
 ---
 
 ## ✔️ 거래 확인 
@@ -288,4 +343,32 @@ public class CancelBalance {
     }
 
 </code></pre>
+</details>
+<details>
+<summary>AccountDto.java</summary>
+<pre><code>
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class AccountDto {
+    private Long userId;
+    private String accountNumber;
+    private Long balance;
+
+    private LocalDateTime registeredAt;
+    private LocalDateTime unRegisteredAt;
+
+    public static AccountDto fromEntity(Account account) {
+        return AccountDto.builder()
+                .userId(account.getAccountUser().getId())
+                .accountNumber(account.getAccountNumber())
+                .balance(account.getBalance())
+                .registeredAt(account.getRegisteredAt())
+                .unRegisteredAt(account.getUnRegisteredAt())
+                .build();
+    }
+}
+</pre></code>
 </details>
